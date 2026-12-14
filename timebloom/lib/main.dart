@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show FontFeature;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'core/theme.dart';
 import 'domain/world.dart';
 import 'data/world_store.dart';
 import 'features/island.dart';
+import 'features/atlas.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,11 +75,13 @@ class _ShellState extends ConsumerState<Shell> {
         onDestinationSelected: (i) { HapticFeedback.selectionClick(); setState(() => page = i); },
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.public_rounded),
+            icon: Icon(Icons.public_outlined),
+            selectedIcon: Icon(Icons.public_rounded),
             label: 'World',
           ),
           NavigationDestination(
-            icon: Icon(Icons.timelapse_rounded),
+            icon: Icon(Icons.timelapse_outlined),
+            selectedIcon: Icon(Icons.timelapse_rounded),
             label: 'Focus',
           ),
           NavigationDestination(
@@ -147,9 +151,9 @@ class Home extends ConsumerWidget {
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(w.name,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w700)),Text(stage.toUpperCase(),style:const TextStyle(fontSize:10,letterSpacing:1.5,color:mint))])),
           IconButton(tooltip:'Immersive explorer',icon:const Icon(Icons.fullscreen_rounded,color:mint),onPressed:()=>Navigator.of(context).push(MaterialPageRoute<void>(builder:(_)=>WorldExplorer(world:w)))),
         ])),
-        SizedBox(height:340,child:LivingIsland(world:w)),
+        SizedBox(height: 365, child: LivingIsland(world: w)),
         Padding(padding:const EdgeInsets.fromLTRB(16,12,16,16),child:Column(children:[
-          const Row(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(Icons.touch_app_outlined,size:14,color:muted),SizedBox(width:6),Text('Drag to orbit · Pinch to zoom',style:TextStyle(color:muted,fontSize:11))]),
+          const Row(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(Icons.touch_app_outlined,size:14,color:muted),SizedBox(width:6),Text('Drag to orbit / tilt · Pinch to zoom',style:TextStyle(color:muted,fontSize:11))]),
           const SizedBox(height:16),
           Row(children:[Text('Evolution · Level ${w.level}',style:const TextStyle(fontWeight:FontWeight.w600)),const Spacer(),Text('${w.xp % 200} / 200 XP',style:const TextStyle(color:mint,fontSize:12))]),
           const SizedBox(height:9),ClipRRect(borderRadius:BorderRadius.circular(10),child:LinearProgressIndicator(value:(w.xp%200)/200,minHeight:6,backgroundColor:Colors.white12,color:mint)),
@@ -161,6 +165,8 @@ class Home extends ConsumerWidget {
       BloomCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const Icon(Icons.flag_outlined,color:mint,size:19),const SizedBox(width:8),const Expanded(child:Text('Daily intention',style:TextStyle(fontWeight:FontWeight.w600))),Text('${w.today}/${w.goal} min',style:const TextStyle(color:mint,fontSize:12))]),const SizedBox(height:12),LinearProgressIndicator(value:progress,minHeight:5,borderRadius:BorderRadius.circular(10)),const SizedBox(height:10),Text(w.today>=w.goal?'Your daily intention is complete.':'${w.goal-w.today} minutes until your daily goal.',style:const TextStyle(color:muted,fontSize:12))])),
       const SizedBox(height:14),
       FilledButton.icon(onPressed:onFocus,icon:const Icon(Icons.play_arrow_rounded),label:const Text('Begin a focus session')),
+      const SizedBox(height: 14),
+      AtlasLauncher(world: w),
       const Section('Your biomes',subtitle:'Build a world that reflects how you spend your time.'),
       ...Activity.values.map((a)=>Padding(padding:const EdgeInsets.only(bottom:10),child:BloomCard(padding:14,child:Row(children:[ActivityBadge(a),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(a.reward,style:const TextStyle(fontWeight:FontWeight.w700)),Text('${a.label} · ${w.minutesFor(a)} min',style:const TextStyle(color:muted,fontSize:12)),const SizedBox(height:7),LinearProgressIndicator(value:w.tilesFor(a)/9,minHeight:4,color:Color(a.color),backgroundColor:Colors.white12,borderRadius:BorderRadius.circular(8))])),const SizedBox(width:12),Text('${w.tilesFor(a)}/9',style:TextStyle(color:Color(a.color),fontWeight:FontWeight.w700))])))),
     ]);
@@ -399,6 +405,7 @@ class _FocusPageState extends ConsumerState<FocusPage> {
                           '${(remaining ~/ 60).toString().padLeft(2, '0')}:${(remaining % 60).toString().padLeft(2, '0')}',
                           style: const TextStyle(
                             fontSize: 53,
+                            fontFeatures: [FontFeature.tabularFigures()],
                             fontWeight: FontWeight.w300,
                             letterSpacing: -2,
                           ),
@@ -434,6 +441,8 @@ class _FocusPageState extends ConsumerState<FocusPage> {
                     )
                     .toList(),
               ),
+              const SizedBox(height: 12),
+              Text('Session reward · +${duration * 2} XP', style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
               const SizedBox(height: 20),
               Row(
                 children: [
