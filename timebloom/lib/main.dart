@@ -12,6 +12,7 @@ import 'domain/world.dart';
 import 'data/world_store.dart';
 import 'features/island.dart';
 import 'features/atlas.dart';
+import 'features/splash.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +32,7 @@ class TimeBloom extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     title: 'TimeBloom',
     theme: bloomTheme(),
-    home: const Shell(),
+    home: const BloomSplash(child: Shell()),
   );
 }
 
