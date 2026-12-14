@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-const ink = Color(0xff0b1219),
-    panel = Color(0xff14222a),
-    mint = Color(0xffc6efb7),
-    muted = Color(0xff9aafb4);
+const ink = Color(0xff090f14),
+    panel = Color(0xff14232a),
+    mint = Color(0xffbce9bb),
+    muted = Color(0xffa4b8bc);
 ThemeData bloomTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: mint,
@@ -18,6 +18,8 @@ ThemeData bloomTheme() {
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: ink,
+    appBarTheme: const AppBarTheme(backgroundColor: ink, surfaceTintColor: Colors.transparent, elevation: 0, centerTitle: false),
+    dialogTheme: DialogThemeData(backgroundColor: panel, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26))),
     textTheme: const TextTheme(
       headlineLarge: TextStyle(
         fontSize: 35,
@@ -89,6 +91,7 @@ class BloomCard extends StatelessWidget {
         end: Alignment.bottomRight,
         colors: [Color(0xff1b2b33), Color(0xff111e26)],
       ),
+      boxShadow: const [BoxShadow(color: Color(0x28000000), blurRadius: 20, offset: Offset(0, 8))],
       borderRadius: BorderRadius.circular(22),
       border: Border.all(color: const Color(0xff304149)),
     ),
