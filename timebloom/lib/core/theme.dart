@@ -1,4 +1,97 @@
 import 'package:flutter/material.dart';
-const ink=Color(0xff0b141d), panel=Color(0xff13242d), mint=Color(0xffa7f3cf), muted=Color(0xff9db4bb);
-ThemeData bloomTheme(){final scheme=ColorScheme.fromSeed(seedColor:mint,brightness:Brightness.dark,surface:panel);return ThemeData(useMaterial3:true,colorScheme:scheme,scaffoldBackgroundColor:ink,fontFamily:'Roboto',textTheme:const TextTheme(headlineLarge:TextStyle(fontSize:34,fontWeight:FontWeight.w800,letterSpacing:-1.5),headlineSmall:TextStyle(fontSize:23,fontWeight:FontWeight.w700,letterSpacing:-.5),titleMedium:TextStyle(fontSize:16,fontWeight:FontWeight.w700),bodyMedium:TextStyle(fontSize:14,height:1.5)),navigationBarTheme:const NavigationBarThemeData(backgroundColor:panel,indicatorColor:Color(0xff28483f)),filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:mint,foregroundColor:ink,padding:const EdgeInsets.symmetric(horizontal:24,vertical:17),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18)))));}
-class BloomCard extends StatelessWidget{const BloomCard({super.key,required this.child,this.padding=18});final Widget child;final double padding;@override Widget build(BuildContext context)=>Container(padding:EdgeInsets.all(padding),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(24),border:Border.all(color:Colors.white.withValues(alpha:.07))),child:child);}
+
+const ink = Color(0xff0b1219),
+    panel = Color(0xff14222a),
+    mint = Color(0xffc6efb7),
+    muted = Color(0xff9aafb4);
+ThemeData bloomTheme() {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: mint,
+    brightness: Brightness.dark,
+    surface: panel,
+  );
+  final border = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(16),
+    borderSide: const BorderSide(color: Color(0xff304249)),
+  );
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: ink,
+    textTheme: const TextTheme(
+      headlineLarge: TextStyle(
+        fontSize: 35,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.7,
+        height: 1.08,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -.6,
+      ),
+      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      bodyMedium: TextStyle(fontSize: 14, height: 1.5),
+    ),
+    navigationBarTheme: const NavigationBarThemeData(
+      height: 68,
+      backgroundColor: Color(0xff101c24),
+      indicatorColor: Color(0xff334b3f),
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: .3),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: mint,
+        foregroundColor: ink,
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 17),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        side: const BorderSide(color: Color(0xff3b5054)),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: const Color(0xff17252d),
+      selectedColor: const Color(0xff344d40),
+      side: const BorderSide(color: Color(0xff304249)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      padding: const EdgeInsets.all(5),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: ink,
+      border: border,
+      enabledBorder: border,
+      focusedBorder: border.copyWith(borderSide: const BorderSide(color: mint)),
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+    dividerTheme: const DividerThemeData(color: Color(0xff2c3a41)),
+  );
+}
+
+class BloomCard extends StatelessWidget {
+  const BloomCard({super.key, required this.child, this.padding = 18});
+  final Widget child;
+  final double padding;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(padding),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xff1b2b33), Color(0xff111e26)],
+      ),
+      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: const Color(0xff304149)),
+    ),
+    child: child,
+  );
+}
